@@ -7,7 +7,7 @@ import com.alfindustries.achatclient.util.Library.Sessions.User;
 public class Main {
     public static String username;
 
-    public satic void main(String[] args) throws Exception {
+    public static void main(String[] args) throws Exception {
 
         StartupTui startupTui = new StartupTui();
         startupTui.run();
