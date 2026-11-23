@@ -1,0 +1,12 @@
+Column {
+    flex: center;
+    spacing: 0;
+}
+
+Row {
+    flex: center;
+}
+
+Panel {
+    border-color: cyan;
+}
