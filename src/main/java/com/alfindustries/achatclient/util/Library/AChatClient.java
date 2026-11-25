@@ -8,7 +8,7 @@ import org.java_websocket.handshake.ServerHandshake;
 
 import java.net.URI;
 
-public abstract class AChatClient extends WebSocketClient{
+public abstract class AChatClient extends WebSocketClient {
 
     public AChatClient(URI serverUri) {
         super(serverUri);
@@ -29,7 +29,7 @@ public abstract class AChatClient extends WebSocketClient{
 
     @Override
     public void onError(Exception ex) {
-
+        ex.printStackTrace();
     }
 
     public void sendMessage(String messageType, User user, String message) {

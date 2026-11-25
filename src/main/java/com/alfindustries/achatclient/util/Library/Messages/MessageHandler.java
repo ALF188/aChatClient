@@ -9,7 +9,9 @@ import com.google.gson.JsonElement;
 import com.google.gson.reflect.TypeToken;
 
 import java.lang.reflect.Type;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 
 public class MessageHandler {
     private static final Gson gson = new Gson();
@@ -26,7 +28,6 @@ public class MessageHandler {
 
         if (input.messageType().equals("welcome")) {
             ChatTui.userInfo = ChatTui.userInfo.updateId(input.user().id());
-            //TODO Add messageList
         }
 
         if (input.messageType().equals("message")) {
@@ -42,7 +43,7 @@ public class MessageHandler {
                 ChatTui.userList.addUser(username);
             }
 
-            ChatTui.messageList.addMessage("+" + username);
+            messageList.addMessage("+" + username);
 
             Type listType = new TypeToken<ArrayList<String>>() {
             }.getType();
@@ -60,7 +61,14 @@ public class MessageHandler {
 
         if (input.messageType().equals("disconnection")) {
             ChatTui.userList.removeUser(username);
-            ChatTui.messageList.addMessage("-" + username);
+            messageList.addMessage("-" + username);
+        }
+
+        if (input.messageType().equals("messageList")) {
+            Type dequeType = new TypeToken<ArrayDeque<String>>() {}.getType();
+            Deque<String> messages = gson.fromJson(input.message(), dequeType);
+
+            messageList.addAll(messages);
         }
     }
 }

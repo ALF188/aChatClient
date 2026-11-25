@@ -1,6 +1,7 @@
 package com.alfindustries.achatclient.util;
 
 import java.util.ArrayList;
+import java.util.Collection;
 
 public class MessageList extends ListElement {
 
@@ -18,6 +19,10 @@ public class MessageList extends ListElement {
 
     public void removeMessage(String message) {
         removeItem(message);
+    }
+
+    public void addAll(Collection<String> messages) {
+        getMessageList().addAll(messages);
     }
 
 }

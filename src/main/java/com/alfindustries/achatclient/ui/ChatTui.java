@@ -1,9 +1,8 @@
 package com.alfindustries.achatclient.ui;
 
-import com.alfindustries.achatclient.util.Library.AChatClient;
 import com.alfindustries.achatclient.util.Library.Sessions.User;
 import com.alfindustries.achatclient.util.MessageList;
-import com.alfindustries.achatclient.util.SimpleServer;
+import com.alfindustries.achatclient.util.SimpleClient;
 import com.alfindustries.achatclient.util.UserList;
 import com.google.gson.JsonObject;
 import dev.tamboui.css.engine.StyleEngine;
@@ -23,12 +22,13 @@ import dev.tamboui.tui.bindings.BindingSets;
 import dev.tamboui.tui.bindings.Bindings;
 import dev.tamboui.tui.bindings.KeyTrigger;
 import dev.tamboui.widgets.common.ScrollBarPolicy;
-import dev.tamboui.widgets.input.TextAreaState;
 import dev.tamboui.widgets.input.TextInputState;
 
 import java.io.IOException;
 import java.net.http.WebSocket;
 import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 
 import static com.alfindustries.achatclient.Constants.Websocket.SERVER_ADDR;
 import static dev.tamboui.toolkit.Toolkit.*;
@@ -39,7 +39,7 @@ public class ChatTui extends ToolkitApp implements WebSocket.Listener {
     private String usernamePrefix = "Guest> ";
     public static MessageList messageList = new MessageList();
     public static UserList userList = new UserList();
-    private static SimpleServer socket;
+    private static SimpleClient socket;
 
     private final Padding listPadding = new Padding(0, 1, 0, 1);
 
@@ -184,26 +184,33 @@ public class ChatTui extends ToolkitApp implements WebSocket.Listener {
         focusManager.setFocus("input");
 
         if (PROD_MODE) {
-            //TODO add limit to retries
-            try {
-                socket = new SimpleServer(SERVER_ADDR, messageList);
-                socket.connect();
-            } catch (Exception e) {
-                throw new RuntimeException(e);
-            }
 
-            boolean ready = false;
-            while (!ready) {
-                if (socket.isOpen()) {
-                    socket.sendMessage("connection", userInfo, "");
-                    ready = true;
-                    userList.addUser(userInfo.getAsString("username"));
+            socket = new SimpleClient(SERVER_ADDR, messageList, this::quitFunction);
+
+            Thread connectThread = new Thread(() -> {
+                boolean ready = false;
+                socket.connect();
+
+                while (!ready) {
+                    if (socket.isOpen()) {
+                        socket.sendMessage("connection", userInfo, "");
+                        ready = true;
+                        userList.addUser(userInfo.getAsString("username"));
+                    }
                 }
-            }
+            });
+
+            connectThread.setDaemon(true);
+            connectThread.start();
 
         } else {
             userList.addUser(userInfo.getAsString("username"));
         }
+    }
+
+    @Override
+    protected void onStop() {
+        System.exit(0);
     }
 
     private void colorFocus() {
@@ -247,4 +254,11 @@ public class ChatTui extends ToolkitApp implements WebSocket.Listener {
         return Toolkit.text(msg);
     }
 
+    private void quitFunction() {
+        socket.close();
+        CompletableFuture.delayedExecutor(3, TimeUnit.SECONDS).execute(() -> {
+            this.quit();
+            System.exit(0);
+        });
+    }
 }
