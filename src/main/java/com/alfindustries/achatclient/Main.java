@@ -2,10 +2,9 @@ package com.alfindustries.achatclient;
 
 import com.alfindustries.achatclient.ui.ChatTui;
 import com.alfindustries.achatclient.ui.StartupTui;
-import com.alfindustries.achatclient.util.Library.Sessions.User;
 
 public class Main {
-    public static String username;
+    public static String username = "temp";
 
     public static void main(String[] args) throws Exception {
 

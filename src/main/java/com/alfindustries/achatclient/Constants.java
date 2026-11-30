@@ -1,8 +1,5 @@
 package com.alfindustries.achatclient;
 
-import com.alfindustries.achatclient.util.Library.Sessions.User;
-import com.google.gson.JsonObject;
-
 import java.net.URI;
 
 public class Constants {
@@ -20,5 +17,6 @@ public class Constants {
 
     public static class Websocket {
         public final static URI SERVER_ADDR = URI.create("ws://localhost:8080/");
+        public final static String USERNAME_ADDR = "http://localhost:8081/check-username?username=";
     }
 }

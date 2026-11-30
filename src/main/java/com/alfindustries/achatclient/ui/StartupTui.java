@@ -1,11 +1,13 @@
 package com.alfindustries.achatclient.ui;
 
 import com.alfindustries.achatclient.Main;
+import com.alfindustries.achatclient.util.HttpHandler;
 import dev.tamboui.css.engine.StyleEngine;
 import dev.tamboui.layout.Flex;
 import dev.tamboui.style.Color;
 import dev.tamboui.toolkit.app.ToolkitApp;
 import dev.tamboui.toolkit.element.Element;
+import dev.tamboui.widgets.input.TextAreaState;
 import dev.tamboui.widgets.input.TextInputState;
 import dev.tamboui.widgets.wavetext.WaveTextState;
 
@@ -13,11 +15,13 @@ import java.io.IOException;
 
 import static dev.tamboui.toolkit.Toolkit.*;
 import static com.alfindustries.achatclient.Constants.Logo.*;
+import static com.alfindustries.achatclient.Constants.Websocket.*;
 
 public class StartupTui extends ToolkitApp {
 
     WaveTextState waveState = new WaveTextState();
     TextInputState inputState = new TextInputState();
+    TextAreaState textState = new TextAreaState();
 
     private final StyleEngine styleEngine = StyleEngine.create();
 
@@ -46,7 +50,8 @@ public class StartupTui extends ToolkitApp {
                                                 )
                                                 .fill()
                                                 .borderColor(Color.GREEN)
-                                                .id("input")
+                                                .id("input"),
+                                        textArea(textState).red()
                                 )
                                         .fill(1),
                                 column().fill(2)
@@ -62,18 +67,33 @@ public class StartupTui extends ToolkitApp {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
         styleEngine.setActiveStylesheet("default");
         runner().styleEngine(styleEngine);
 
         runner().focusManager().setFocus("input");
-
     }
 
     private void submitText(String text) {
-        //TODO validate with server
         if (!text.isBlank()) {
-            Main.username = text;
-            quit();
+            String response = HttpHandler.getRequest(USERNAME_ADDR + text);
+            switch (response) {
+                case "AVAILABLE" -> {
+                    Main.username = text;
+                    quit();
+                }
+                case "TAKEN" -> {
+                    inputState.clear();
+                    textState.setText("Username unavailable!");
+                }
+                case "SOCKOPT" -> {
+                    textState.setText("Server is unavailable");
+                }
+                case "ERROR" -> {
+                    textState.setText("ERROR");
+                }
+            }
         }
     }
 }
+

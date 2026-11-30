@@ -7,9 +7,7 @@ import org.java_websocket.handshake.ServerHandshake;
 
 import java.net.ConnectException;
 import java.net.URI;
-import java.util.Arrays;
-import java.util.concurrent.ThreadLocalRandom;
-import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
 
 public class SimpleClient extends AChatClient {
     MessageList messageList;
@@ -39,7 +37,7 @@ public class SimpleClient extends AChatClient {
     @Override
     public void onError(Exception ex) {
         if (!(ex instanceof ConnectException)) {
-            ex.printStackTrace();
+            getLogger().log(Level.SEVERE, "Socket failure", ex);
         } else {
             messageList.addMessage("<ERROR> SERVER DISCONNECTED!");
             messageList.addMessage("<ERROR> Quitting in 3 seconds!");

@@ -3,7 +3,6 @@ package com.alfindustries.achatclient.util.Library.Messages;
 import com.alfindustries.achatclient.ui.ChatTui;
 import com.alfindustries.achatclient.util.Library.Sessions.User;
 import com.alfindustries.achatclient.util.MessageList;
-import com.alfindustries.achatclient.util.UserList;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.reflect.TypeToken;

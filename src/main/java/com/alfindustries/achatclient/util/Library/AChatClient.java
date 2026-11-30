@@ -1,14 +1,14 @@
 package com.alfindustries.achatclient.util.Library;
 
-import com.alfindustries.achatclient.util.Library.Messages.MessageHandler;
-import com.alfindustries.achatclient.util.Library.Sessions.User;
-import com.alfindustries.achatclient.util.MessageList;
 import org.java_websocket.client.WebSocketClient;
 import org.java_websocket.handshake.ServerHandshake;
 
 import java.net.URI;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public abstract class AChatClient extends WebSocketClient {
+    private static final Logger LOGGER = Logger.getLogger(AChatClient.class.getName());
 
     public AChatClient(URI serverUri) {
         super(serverUri);
@@ -29,10 +29,10 @@ public abstract class AChatClient extends WebSocketClient {
 
     @Override
     public void onError(Exception ex) {
-        ex.printStackTrace();
+        LOGGER.log(Level.SEVERE, "Socket failure", ex);
     }
 
-    public void sendMessage(String messageType, User user, String message) {
-
+    public Logger getLogger() {
+        return LOGGER;
     }
 }
