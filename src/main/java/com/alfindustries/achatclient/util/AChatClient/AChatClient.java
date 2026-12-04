@@ -1,4 +1,4 @@
-package com.alfindustries.achatclient.util.Library;
+package com.alfindustries.achatclient.util.AChatClient;
 
 import org.java_websocket.client.WebSocketClient;
 import org.java_websocket.handshake.ServerHandshake;

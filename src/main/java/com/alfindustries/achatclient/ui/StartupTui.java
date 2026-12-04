@@ -12,10 +12,11 @@ import dev.tamboui.widgets.input.TextInputState;
 import dev.tamboui.widgets.wavetext.WaveTextState;
 
 import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
 
 import static dev.tamboui.toolkit.Toolkit.*;
 import static com.alfindustries.achatclient.Constants.Logo.*;
-import static com.alfindustries.achatclient.Constants.Websocket.*;
 
 public class StartupTui extends ToolkitApp {
 
@@ -75,8 +76,14 @@ public class StartupTui extends ToolkitApp {
     }
 
     private void submitText(String text) {
+        URI addr = null;
+        try {
+            addr = new URI("http://" + Main.serverAddr+":"+Main.usernamePort+"/check-username?username=");
+        } catch (URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
         if (!text.isBlank()) {
-            String response = HttpHandler.getRequest(USERNAME_ADDR + text);
+            String response = HttpHandler.getRequest(addr + text);
             switch (response) {
                 case "AVAILABLE" -> {
                     Main.username = text;

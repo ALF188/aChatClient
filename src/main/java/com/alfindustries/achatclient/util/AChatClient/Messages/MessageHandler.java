@@ -1,7 +1,7 @@
-package com.alfindustries.achatclient.util.Library.Messages;
+package com.alfindustries.achatclient.util.AChatClient.Messages;
 
 import com.alfindustries.achatclient.ui.ChatTui;
-import com.alfindustries.achatclient.util.Library.Sessions.User;
+import com.alfindustries.achatclient.util.AChatClient.Sessions.User;
 import com.alfindustries.achatclient.util.MessageList;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;

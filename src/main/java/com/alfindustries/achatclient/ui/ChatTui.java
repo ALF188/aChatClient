@@ -1,6 +1,7 @@
 package com.alfindustries.achatclient.ui;
 
-import com.alfindustries.achatclient.util.Library.Sessions.User;
+import com.alfindustries.achatclient.Main;
+import com.alfindustries.achatclient.util.AChatClient.Sessions.User;
 import com.alfindustries.achatclient.util.MessageList;
 import com.alfindustries.achatclient.util.SimpleClient;
 import com.alfindustries.achatclient.util.UserList;
@@ -25,12 +26,14 @@ import dev.tamboui.widgets.common.ScrollBarPolicy;
 import dev.tamboui.widgets.input.TextInputState;
 
 import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.http.WebSocket;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
-import static com.alfindustries.achatclient.Constants.Websocket.SERVER_ADDR;
 import static dev.tamboui.toolkit.Toolkit.*;
 
 public class ChatTui extends ToolkitApp implements WebSocket.Listener {
@@ -184,8 +187,13 @@ public class ChatTui extends ToolkitApp implements WebSocket.Listener {
         focusManager.setFocus("input");
 
         if (PROD_MODE) {
-
-            socket = new SimpleClient(SERVER_ADDR, messageList, this::quitFunction);
+            URI addr = null;
+            try {
+                addr = new URI("ws://" + Main.serverAddr + ":" +Integer.parseInt(Main.serverPort));
+            } catch (URISyntaxException e) {
+                throw new RuntimeException(e);
+            }
+            socket = new SimpleClient(addr, messageList, this::quitFunction);
 
             Thread connectThread = new Thread(() -> {
                 boolean ready = false;

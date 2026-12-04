@@ -1,8 +1,8 @@
 package com.alfindustries.achatclient.util;
 
-import com.alfindustries.achatclient.util.Library.AChatClient;
-import com.alfindustries.achatclient.util.Library.Messages.MessageHandler;
-import com.alfindustries.achatclient.util.Library.Sessions.User;
+import com.alfindustries.achatclient.util.AChatClient.AChatClient;
+import com.alfindustries.achatclient.util.AChatClient.Messages.MessageHandler;
+import com.alfindustries.achatclient.util.AChatClient.Sessions.User;
 import org.java_websocket.handshake.ServerHandshake;
 
 import java.net.ConnectException;
@@ -26,7 +26,6 @@ public class SimpleClient extends AChatClient {
     @Override
     public void onMessage(String message) {
         MessageHandler.receiveMessage(message, messageList);
-        // messageList.addMessage(message);
     }
 
     @Override

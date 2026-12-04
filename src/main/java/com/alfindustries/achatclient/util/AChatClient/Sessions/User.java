@@ -1,4 +1,4 @@
-package com.alfindustries.achatclient.util.Library.Sessions;
+package com.alfindustries.achatclient.util.AChatClient.Sessions;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;

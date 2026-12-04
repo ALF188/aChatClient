@@ -1,6 +1,5 @@
-package com.alfindustries.achatclient.util.Library.Sessions;
+package com.alfindustries.achatclient.util.AChatClient.Sessions;
 
-import com.alfindustries.achatclient.util.Library.Sessions.User;
 import org.java_websocket.WebSocket;
 
 import java.util.HashMap;

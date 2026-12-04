@@ -14,9 +14,4 @@ public class Constants {
         public final static String logo7 =         "|  $$$$$$$|  $$$$$$/| $$  | $$|  $$$$$$$  |  $$$$/";
         public final static String logo8 =         " \\_______/ \\______/ |__/  |__/ \\_______/   \\___/  ";
     }
-
-    public static class Websocket {
-        public final static URI SERVER_ADDR = URI.create("ws://localhost:8080/");
-        public final static String USERNAME_ADDR = "http://localhost:8081/check-username?username=";
-    }
 }

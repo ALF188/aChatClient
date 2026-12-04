@@ -6,8 +6,14 @@ import com.alfindustries.achatclient.ui.StartupTui;
 public class Main {
     public static String username = "temp";
 
-    public static void main(String[] args) throws Exception {
+    /// Server ip
+    public static String serverAddr = System.getProperty("server.host", "localhost");
+    /// Chat port
+    public static String serverPort = System.getProperty("server.port", "8080");
+    /// Username query port
+    public static String usernamePort = System.getProperty("server.usernamePort", "8081");
 
+    public static void main(String[] args) throws Exception {
         StartupTui startupTui = new StartupTui();
         startupTui.run();
 
