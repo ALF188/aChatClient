@@ -14,11 +14,12 @@ public class Main {
     public static String usernamePort = System.getProperty("server.usernamePort", "8081");
 
     public static void main(String[] args) throws Exception {
+        // Welcome screen and username check
         StartupTui startupTui = new StartupTui();
         startupTui.run();
 
+        // Chat UI
         ChatTui chatTui = new ChatTui(username);
-
         chatTui.run();
     }
 }

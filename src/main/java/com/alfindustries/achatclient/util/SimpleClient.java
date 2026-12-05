@@ -1,22 +1,25 @@
 package com.alfindustries.achatclient.util;
 
-import com.alfindustries.achatclient.util.AChatClient.AChatClient;
-import com.alfindustries.achatclient.util.AChatClient.Messages.MessageHandler;
-import com.alfindustries.achatclient.util.AChatClient.Sessions.User;
+import com.alfindustries.achatclient.util.Messages.MessageHandler;
+import org.java_websocket.client.WebSocketClient;
 import org.java_websocket.handshake.ServerHandshake;
 
 import java.net.ConnectException;
 import java.net.URI;
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
-public class SimpleClient extends AChatClient {
-    MessageList messageList;
-    private final Runnable quitFunction;
+/**
+ * WebSocket client for AChatServer
+ */
+public class SimpleClient extends WebSocketClient {
+    private final MessageList messageList;
+    private static final Logger LOGGER = Logger.getLogger(SimpleClient.class.getName());
 
-    public SimpleClient(URI serverUri, MessageList messageList, Runnable quitFunction) {
+
+    public SimpleClient(URI serverUri, MessageList messageList) {
         super(serverUri);
         this.messageList = messageList;
-        this.quitFunction = quitFunction;
     }
 
     @Override
@@ -36,14 +39,18 @@ public class SimpleClient extends AChatClient {
     @Override
     public void onError(Exception ex) {
         if (!(ex instanceof ConnectException)) {
-            getLogger().log(Level.SEVERE, "Socket failure", ex);
+            LOGGER.log(Level.SEVERE, "Socket failure", ex);
         } else {
             messageList.addMessage("<ERROR> SERVER DISCONNECTED!");
-            messageList.addMessage("<ERROR> Quitting in 3 seconds!");
-            quitFunction.run();
         }
     }
 
+    /**
+     * Preps and sends message to server
+     * @param messageType Type of message
+     * @param user {@link User} object of outgoing message
+     * @param message Object being sent
+     */
     public void sendMessage(String messageType, User user, String message) {
         send(MessageHandler.sendMessage(messageType, user, message));
     }

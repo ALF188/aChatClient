@@ -8,6 +8,12 @@ import java.net.http.HttpResponse;
 
 public class HttpHandler {
     private static final HttpClient httpClient = HttpClient.newHttpClient();
+
+    /**
+     * Makes an HTTP GET request
+     * @param uri URI to request to
+     * @return The HTTP response
+     */
     public static String getRequest(String uri) {
         try {
             HttpRequest request = HttpRequest.newBuilder()

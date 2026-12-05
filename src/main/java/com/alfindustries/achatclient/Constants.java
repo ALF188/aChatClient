@@ -1,9 +1,8 @@
 package com.alfindustries.achatclient;
 
-import java.net.URI;
-
 public class Constants {
 
+    /// Welcome logo split into lines
     public static class Logo {
         public final static String logo1 = "            /$$$$$$  /$$                   /$$    ";
         public final static String logo2 =         "           /$$__  $$| $$                  | $$    ";

@@ -1,7 +1,7 @@
-package com.alfindustries.achatclient.util.AChatClient.Messages;
+package com.alfindustries.achatclient.util.Messages;
 
 import com.alfindustries.achatclient.ui.ChatTui;
-import com.alfindustries.achatclient.util.AChatClient.Sessions.User;
+import com.alfindustries.achatclient.util.User;
 import com.alfindustries.achatclient.util.MessageList;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
@@ -12,23 +12,38 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 
+
+/// Static class to handle preparing messages for sending
 public class MessageHandler {
     private static final Gson gson = new Gson();
 
+    /**
+     * Prepares message to send
+     * @param messageType Type of message
+     * @param message Data for message
+     * @return JSON object of outgoing message in a String
+     */
     public static String sendMessage(String messageType, User user, String message) {
         Message output = new Message(messageType, user, message);
 
         return gson.toJson(output);
     }
 
+    /**
+     * Receives message from server
+     * @param message {@link Message} object serialized from server
+     * @param messageList {@link MessageList} from {@link ChatTui}
+     */
     public static void receiveMessage(String message, MessageList messageList) {
         Message input = gson.fromJson(message, Message.class);
         String username = input.user().getAsString("username");
 
+        // Get user id from server
         if (input.messageType().equals("welcome")) {
             ChatTui.userInfo = ChatTui.userInfo.updateId(input.user().id());
         }
 
+        // Normal text message
         if (input.messageType().equals("message")) {
             String data = input.message();
 
@@ -37,8 +52,10 @@ public class MessageHandler {
             messageList.addMessage(output);
         }
 
+        // New user incoming
+        // Goes through user list and updates all
         if (input.messageType().equals("connection")) {
-            if (!ChatTui.userList.checkUser(username)) {
+            if (ChatTui.userList.userMissing(username)) {
                 ChatTui.userList.addUser(username);
             }
 
@@ -52,19 +69,22 @@ public class MessageHandler {
             ArrayList<String> userList = gson.fromJson(userObj, listType);
 
             for (String user : userList) {
-                if (!ChatTui.userList.checkUser(user)) {
+                if (ChatTui.userList.userMissing(user)) {
                     ChatTui.userList.addUser(user);
                 }
             }
         }
 
+        // Removes user after disconnection
         if (input.messageType().equals("disconnection")) {
             ChatTui.userList.removeUser(username);
             messageList.addMessage("-" + username);
         }
 
+        // Receives old messages when connecting
         if (input.messageType().equals("messageList")) {
-            Type dequeType = new TypeToken<ArrayDeque<String>>() {}.getType();
+            Type dequeType = new TypeToken<ArrayDeque<String>>() {
+            }.getType();
             Deque<String> messages = gson.fromJson(input.message(), dequeType);
 
             messageList.addAll(messages);

@@ -26,6 +26,7 @@ public class StartupTui extends ToolkitApp {
 
     private final StyleEngine styleEngine = StyleEngine.create();
 
+    /// Render the UI
     @Override
     protected Element render() {
         return panel(
@@ -63,6 +64,7 @@ public class StartupTui extends ToolkitApp {
 
     @Override
     protected void onStart() {
+        // Load CSS of screen
         try {
             styleEngine.loadStylesheet("default", "/startupStyle.tcss");
         } catch (IOException e) {
@@ -72,11 +74,17 @@ public class StartupTui extends ToolkitApp {
         styleEngine.setActiveStylesheet("default");
         runner().styleEngine(styleEngine);
 
+        // Set focus to username input
         runner().focusManager().setFocus("input");
     }
 
+    /**
+     * Fires when user submits username input <br>
+     * Checks with server to see if the username is available
+     * @param text Username in input
+     */
     private void submitText(String text) {
-        URI addr = null;
+        URI addr;
         try {
             addr = new URI("http://" + Main.serverAddr+":"+Main.usernamePort+"/check-username?username=");
         } catch (URISyntaxException e) {
@@ -93,12 +101,8 @@ public class StartupTui extends ToolkitApp {
                     inputState.clear();
                     textState.setText("Username unavailable!");
                 }
-                case "SOCKOPT" -> {
-                    textState.setText("Server is unavailable");
-                }
-                case "ERROR" -> {
-                    textState.setText("ERROR");
-                }
+                case "SOCKOPT" -> textState.setText("Server is unavailable");
+                case "ERROR" -> textState.setText("ERROR");
             }
         }
     }
