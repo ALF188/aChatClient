@@ -1,5 +1,9 @@
 # aChatClient
 
+![GitHub Release](https://img.shields.io/github/v/release/ALF188/aChatClient)
+[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](https://choosealicense.com/licenses/mit/)
+
+
 aChatClient is a terminal-based Java chat client built with TamboUI. 
 
 ## Features
