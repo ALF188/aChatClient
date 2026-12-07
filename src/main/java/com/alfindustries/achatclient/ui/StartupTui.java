@@ -28,7 +28,7 @@ public class StartupTui extends ToolkitApp {
 
     /// Render the UI
     @Override
-    protected Element render() {
+    public Element render() {
         return panel(
                 column(
                         row(waveText(logo1, Color.CYAN).state(waveState).oscillate().speed(0.5)),
@@ -105,6 +105,10 @@ public class StartupTui extends ToolkitApp {
                 case "ERROR" -> textState.setText("ERROR");
             }
         }
+    }
+
+    public String getUsername() {
+        return inputState.text();
     }
 }
 

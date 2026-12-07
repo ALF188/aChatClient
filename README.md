@@ -34,7 +34,7 @@ java -jar aChatClient.jar
 Override the bind address and ports with JVM system properties:
 ```bash
 java \
-  -Dserver.host=chat.example.com \
+  -Dserver.host=localhost \
   -Dserver.port=8080 \
   -Dserver.usernamePort=8081 \
   -jar target/aChatClient-1.0-SNAPSHOT-jar-with-dependencies.jar
@@ -51,3 +51,12 @@ java \
 ```bash
 mvn clean package
 ```
+
+## Known Limitations
+
+Currently, the client only allows text to be sent to / from the server.
+
+## AI Assistance
+
+AI was used as a reference to help understand the libraries used. 
+No code was generated using AI.
