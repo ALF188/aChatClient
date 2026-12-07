@@ -55,6 +55,7 @@ public class MessageHandler {
         // New user incoming
         // Goes through user list and updates all
         if (input.messageType().equals("connection")) {
+            // Only add user if not already on list
             if (ChatTui.userList.userMissing(username)) {
                 ChatTui.userList.addUser(username);
             }

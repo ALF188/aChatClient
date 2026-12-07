@@ -114,10 +114,12 @@ public class StartupTui extends ToolkitApp {
         }
     }
 
+    /// Gets the current username input
     public String getUsername() {
         return inputState.text();
     }
 
+    /// Gets the current error message below the username input
     public String getError() {
         return textState.text();
     }

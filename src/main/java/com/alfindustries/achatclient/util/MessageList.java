@@ -1,27 +1,48 @@
 package com.alfindustries.achatclient.util;
 
-import java.util.ArrayList;
-import java.util.Collection;
+import java.util.*;
 
 /// List of chat messages
-public class MessageList extends ListElement {
+public class MessageList {
+    private final Deque<String> messageList;
 
     public MessageList() {
-        super();
+        this.messageList = new ArrayDeque<>();
     }
 
-    public ArrayList<String> getMessageList() {
-        return getArrayList();
+    /// Get message list as a {@link Deque}
+    public Deque<String> getMessageDeque() {
+        return messageList;
+    }
+
+    /// Get message list as a {@link List}
+    public List<String> getMessageList() {
+        return List.copyOf(messageList);
     }
 
     /// Add a message to the list
-    public void addMessage(String message) {
-        addItem(message);
+    public void addMessage(String item) {
+        messageList.add(item);
     }
 
-    /// Add all messages from a collection
+    /// Remove a message from the list
+    public void removeMessage(String item) {
+        messageList.remove(item);
+    }
+
+    /// Remove all messages from the list
+    public void clearList() {
+        messageList.clear();
+    }
+
+    /// Get the size of the message list
+    public int getCount() {
+        return messageList.size();
+    }
+
+    /// Add all messages from a {@link Collection}
     public void addAll(Collection<String> messages) {
-        getMessageList().addAll(messages);
+        getMessageDeque().addAll(messages);
     }
 
 }

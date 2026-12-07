@@ -105,7 +105,7 @@ public class ChatTui extends ToolkitApp implements WebSocket.Listener {
 
     // Looped to update screen
     @Override
-    protected Element render() {
+    public Element render() {
         // Update amount of connected users
         updateUserTitle();
         // Change color of focused object

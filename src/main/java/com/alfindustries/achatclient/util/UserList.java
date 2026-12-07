@@ -1,30 +1,43 @@
+
 package com.alfindustries.achatclient.util;
 
 import java.util.ArrayList;
 
 /// List of connected users
-public class UserList extends ListElement{
+public class UserList {
+
+    private final ArrayList<String> arrayList;
 
     public UserList() {
-        super();
+        this.arrayList = new ArrayList<>();
     }
 
     public ArrayList<String> getUserList() {
-        return getArrayList();
+        return arrayList;
     }
 
     /// Add user to list
     public void addUser(String user) {
-        addItem(user);
+        arrayList.add(user);
     }
 
     /// Remove user from list
     public void removeUser(String user) {
-        removeItem(user);
+        arrayList.remove(user);
     }
 
-    /// Check if user is on not the list
+    /// Check if user is not on the list
     public boolean userMissing(String user) {
-        return !getUserList().contains(user);
+        return !arrayList.contains(user);
+    }
+
+    /// Clear the list
+    public void clearList() {
+        arrayList.clear();
+    }
+
+    /// Get number of users
+    public int getCount() {
+        return arrayList.size();
     }
 }
