@@ -1,0 +1,146 @@
+import com.alfindustries.achatclient.ui.ChatTui;
+import com.alfindustries.achatclient.util.MessageList;
+import com.alfindustries.achatclient.util.Messages.Message;
+import com.alfindustries.achatclient.util.Messages.MessageHandler;
+import com.alfindustries.achatclient.util.User;
+import com.alfindustries.achatclient.util.UserList;
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.util.*;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+public class BackendTest {
+    private final Gson gson = new Gson();
+
+    private User user;
+    private String message;
+
+    private Message messageObj;
+
+    private MessageList messageList;
+
+    private UserList userList;
+
+    /**
+     * Initializes variables to "virtualize" a server
+     */
+    @BeforeEach
+    void setup() {
+        user = new User("temp", new JsonObject());
+        message = "test";
+
+        user.addProperty("username", "temp");
+
+        messageObj = new Message("message", user, message);
+        messageList = new MessageList();
+
+        userList = new UserList();
+        userList.addUser("test1");
+        userList.addUser("test2");
+        userList.addUser("test3");
+    }
+
+    /**
+     * Verifies the serialization / deserialization of messages to and from server
+     * @see MessageHandler#sendMessage(String, User, String)
+     */
+    @Test
+    void prepMessage() {
+        String output = MessageHandler.sendMessage("message", user, message);
+
+        String theoreticalOutput = "{\"messageType\":\"message\",\"user\":{\"id\":\"temp\",\"properties\":{\"username\":\"temp\"}},\"message\":\"test\"}";
+        assertEquals(theoreticalOutput, output);
+
+        Message deserializedMessage = gson.fromJson(output, Message.class);
+        assertEquals(deserializedMessage, messageObj);
+    }
+
+    /**
+     * Verifies the proper behavior when message type "welcome" comes from server
+     * @see MessageHandler#receiveMessage(String, MessageList)
+     */
+    @Test
+    void welcomeMessage() {
+        Message welcome = new Message("welcome", user, message);
+
+        MessageHandler.receiveMessage(gson.toJson(welcome), messageList);
+        assertEquals("temp", ChatTui.userInfo.id());
+    }
+
+    /**
+     * Verifies the proper behavior when message type "message" comes from server
+     * @see MessageHandler#receiveMessage(String, MessageList)
+     */
+    @Test
+    void incomingMessage() {
+        MessageHandler.receiveMessage(gson.toJson(messageObj), messageList);
+
+        assertEquals(1, messageList.getMessageList().size());
+        assertEquals("temp> test", messageList.getMessageList().getFirst());
+    }
+
+    /**
+     * Verifies the proper behavior when message type "connection" comes from server
+     * @see MessageHandler#receiveMessage(String, MessageList)
+     */
+    @Test
+    void connectionMessage() {
+        user.addProperty("userList", gson.toJsonTree(userList));
+        Message connection = new Message("connection", user, "");
+
+        MessageHandler.receiveMessage(gson.toJson(connection), messageList);
+
+        userList.addUser("temp");
+
+        assertEquals(1, messageList.getMessageList().size());
+        assertEquals("+temp", messageList.getMessageList().getFirst());
+
+        Set<String> actualList = Set.copyOf(ChatTui.userList.getUserList());
+        Set<String> expectedList = Set.copyOf(userList.getUserList());
+
+        assertEquals(expectedList, actualList);
+    }
+
+    /**
+     * Verifies the proper behavior when message type "disconnection" comes from server
+     * @see MessageHandler#receiveMessage(String, MessageList)
+     */
+    @Test
+    void disconnectionMessage() {
+        connectionMessage();
+
+        messageList.clearList();
+
+        Message connection = new Message("disconnection", user, "");
+
+        MessageHandler.receiveMessage(gson.toJson(connection), messageList);
+
+        assertEquals(1, messageList.getMessageList().size());
+        assertEquals("-temp", messageList.getMessageList().getFirst());
+
+        userList.removeUser("temp");
+
+        Set<String> actualList = Set.copyOf(ChatTui.userList.getUserList());
+        Set<String> expectedList = Set.copyOf(userList.getUserList());
+
+        assertEquals(expectedList, actualList);
+    }
+
+    /**
+     * Verifies the proper behavior when message type "messageList" comes from server
+     * @see MessageHandler#receiveMessage(String, MessageList)
+     */
+    @Test
+    void messageListRequest() {
+        Deque<String> expectedMessageList = new ArrayDeque<>(List.of("test1", "test2", "test3"));
+        Message request = new Message("messageList", user, gson.toJson(expectedMessageList));
+
+        MessageHandler.receiveMessage(gson.toJson(request), messageList);
+
+        assertIterableEquals(expectedMessageList, messageList.getMessageList());
+    }
+}

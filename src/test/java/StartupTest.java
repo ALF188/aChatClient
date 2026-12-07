@@ -1,6 +1,7 @@
 import com.alfindustries.achatclient.ui.StartupTui;
 import dev.tamboui.toolkit.app.ToolkitTestRunner;
 import dev.tamboui.tui.event.KeyCode;
+import dev.tamboui.tui.event.KeyModifiers;
 import dev.tamboui.tui.pilot.Pilot;
 import org.junit.jupiter.api.*;
 
@@ -9,11 +10,17 @@ import static org.junit.jupiter.api.Assertions.*;
 public class StartupTest {
     private StartupTui app;
 
+    /**
+     * Initializes a fresh startup UI before each test
+     */
     @BeforeEach
     void setup() {
         app = new StartupTui();
     }
 
+    /**
+     *  Verifies that {@link StartupTui} focuses the input when the app starts, and that it accepts input
+     */
     @Test
     void testNormalUsername() {
         try (ToolkitTestRunner test = ToolkitTestRunner.runTest(app::render)) {
@@ -33,6 +40,9 @@ public class StartupTest {
         }
     }
 
+    /**
+     * Verifies that the input rejects bad usernames
+     */
     @Test
     void testBadUsername() {
         try (ToolkitTestRunner test = ToolkitTestRunner.runTest(app::render)) {
@@ -47,6 +57,23 @@ public class StartupTest {
             pilot.press(KeyCode.ENTER);
 
             assertEquals("Username unavailable!", app.getError());
+        } catch (Exception e) {
+            fail(e.getMessage());
+        }
+    }
+
+    /**
+     * Verifies the tui exits cleanly if exited before inputting a username
+     */
+    @Test
+    void exitClean() {
+        try (ToolkitTestRunner test = ToolkitTestRunner.runTest(app::render)) {
+            Pilot pilot = test.pilot();
+
+            pilot.press('c', KeyModifiers.CTRL);
+            pilot.pause();
+
+            assertFalse(test.runner().isRunning());
         } catch (Exception e) {
             fail(e.getMessage());
         }
