@@ -15,6 +15,7 @@ import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 
+import static com.alfindustries.achatclient.Constants.Username.*;
 import static dev.tamboui.toolkit.Toolkit.*;
 import static com.alfindustries.achatclient.Constants.Logo.*;
 
@@ -81,28 +82,34 @@ public class StartupTui extends ToolkitApp {
     /**
      * Fires when user submits username input <br>
      * Checks with server to see if the username is available
+     *
      * @param text Username in input
      */
     private void submitText(String text) {
         URI addr;
         try {
-            addr = new URI("http://" + Main.serverAddr+":"+Main.usernamePort+"/check-username?username=");
+            addr = new URI("http://" + Main.serverAddr + ":" + Main.usernamePort + "/check-username?username=");
         } catch (URISyntaxException e) {
             throw new RuntimeException(e);
         }
         if (!text.isBlank()) {
-            String response = HttpHandler.getRequest(addr + text);
-            switch (response) {
-                case "AVAILABLE" -> {
-                    Main.username = text;
-                    quit();
+            if (validateUsername(text)) {
+                String response = HttpHandler.getRequest(addr + text);
+                switch (response) {
+                    case "AVAILABLE" -> {
+                        Main.username = text;
+                        quit();
+                    }
+                    case "TAKEN" -> {
+                        inputState.clear();
+                        textState.setText("Username unavailable!");
+                    }
+                    case "SOCKOPT" -> textState.setText("Server is unavailable");
+                    case "ERROR" -> textState.setText("ERROR");
                 }
-                case "TAKEN" -> {
-                    inputState.clear();
-                    textState.setText("Username unavailable!");
-                }
-                case "SOCKOPT" -> textState.setText("Server is unavailable");
-                case "ERROR" -> textState.setText("ERROR");
+            } else {
+                inputState.clear();
+                textState.setText("Username unavailable!");
             }
         }
     }
@@ -110,5 +117,15 @@ public class StartupTui extends ToolkitApp {
     public String getUsername() {
         return inputState.text();
     }
+
+    public String getError() {
+        return textState.text();
+    }
+
+    /// Checks if username matches regex pattern of any alphanumeric values with 1-15 characters
+    private boolean validateUsername(String username) {
+        return USERNAME_PATTERN.matcher(username).matches();
+    }
+
 }
 
