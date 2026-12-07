@@ -1,3 +1,5 @@
+package java;
+
 import com.alfindustries.achatclient.ui.StartupTui;
 import dev.tamboui.toolkit.app.ToolkitTestRunner;
 import dev.tamboui.tui.event.KeyCode;
