@@ -3,7 +3,7 @@ package com.alfindustries.achatclient.util;
 import java.util.*;
 
 /// List of chat messages
-public class MessageList {
+public class MessageList implements Listable{
     private final Deque<String> messageList;
 
     public MessageList() {
