@@ -61,23 +61,23 @@ public class BackendTest {
 
     /**
      * Verifies the proper behavior when message type "welcome" comes from server
-     * @see MessageHandler#receiveMessage(String, MessageList)
+     * @see MessageHandler#receiveMessage(String, MessageList, UserList)
      */
     @Test
     void welcomeMessage() {
         Message welcome = new Message("welcome", user, message);
 
-        MessageHandler.receiveMessage(gson.toJson(welcome), messageList);
+        MessageHandler.receiveMessage(gson.toJson(welcome), messageList, userList);
         assertEquals("temp", ChatTui.userInfo.id());
     }
 
     /**
      * Verifies the proper behavior when message type "message" comes from server
-     * @see MessageHandler#receiveMessage(String, MessageList)
+     * @see MessageHandler#receiveMessage(String, MessageList, UserList)
      */
     @Test
     void incomingMessage() {
-        MessageHandler.receiveMessage(gson.toJson(messageObj), messageList);
+        MessageHandler.receiveMessage(gson.toJson(messageObj), messageList, userList);
 
         assertEquals(1, messageList.getMessageList().size());
         assertEquals("temp> test", messageList.getMessageList().getFirst());
@@ -85,21 +85,21 @@ public class BackendTest {
 
     /**
      * Verifies the proper behavior when message type "connection" comes from server
-     * @see MessageHandler#receiveMessage(String, MessageList)
+     * @see MessageHandler#receiveMessage(String, MessageList, UserList)
      */
     @Test
     void connectionMessage() {
         user.addProperty("userList", gson.toJsonTree(userList));
         Message connection = new Message("connection", user, "");
 
-        MessageHandler.receiveMessage(gson.toJson(connection), messageList);
+        MessageHandler.receiveMessage(gson.toJson(connection), messageList, userList);
 
         userList.addUser("temp");
 
         assertEquals(1, messageList.getMessageList().size());
         assertEquals("+temp", messageList.getMessageList().getFirst());
 
-        Set<String> actualList = Set.copyOf(ChatTui.userList.getUserList());
+        Set<String> actualList = Set.copyOf(userList.getUserList());
         Set<String> expectedList = Set.copyOf(userList.getUserList());
 
         assertEquals(expectedList, actualList);
@@ -107,7 +107,7 @@ public class BackendTest {
 
     /**
      * Verifies the proper behavior when message type "disconnection" comes from server
-     * @see MessageHandler#receiveMessage(String, MessageList)
+     * @see MessageHandler#receiveMessage(String, MessageList, UserList)
      */
     @Test
     void disconnectionMessage() {
@@ -117,14 +117,14 @@ public class BackendTest {
 
         Message connection = new Message("disconnection", user, "");
 
-        MessageHandler.receiveMessage(gson.toJson(connection), messageList);
+        MessageHandler.receiveMessage(gson.toJson(connection), messageList, userList);
 
         assertEquals(1, messageList.getMessageList().size());
         assertEquals("-temp", messageList.getMessageList().getFirst());
 
         userList.removeUser("temp");
 
-        Set<String> actualList = Set.copyOf(ChatTui.userList.getUserList());
+        Set<String> actualList = Set.copyOf(userList.getUserList());
         Set<String> expectedList = Set.copyOf(userList.getUserList());
 
         assertEquals(expectedList, actualList);
@@ -132,14 +132,14 @@ public class BackendTest {
 
     /**
      * Verifies the proper behavior when message type "messageList" comes from server
-     * @see MessageHandler#receiveMessage(String, MessageList)
+     * @see MessageHandler#receiveMessage(String, MessageList, UserList)
      */
     @Test
     void messageListRequest() {
         Deque<String> expectedMessageList = new ArrayDeque<>(List.of("test1", "test2", "test3"));
         Message request = new Message("messageList", user, gson.toJson(expectedMessageList));
 
-        MessageHandler.receiveMessage(gson.toJson(request), messageList);
+        MessageHandler.receiveMessage(gson.toJson(request), messageList, userList);
 
         assertIterableEquals(expectedMessageList, messageList.getMessageList());
     }
