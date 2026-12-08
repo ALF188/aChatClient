@@ -12,7 +12,7 @@ public class MessageList implements Listable{
 
     /// Get message list as a {@link Deque}
     public Deque<String> getMessageDeque() {
-        return messageList;
+        return new ArrayDeque<>(messageList);
     }
 
     /// Get message list as a {@link List}
@@ -42,7 +42,7 @@ public class MessageList implements Listable{
 
     /// Add all messages from a {@link Collection}
     public void addAll(Collection<String> messages) {
-        getMessageDeque().addAll(messages);
+        messageList.addAll(messages);
     }
 
 }

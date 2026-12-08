@@ -13,7 +13,7 @@ public class UserList implements Listable {
     }
 
     public ArrayList<String> getUserList() {
-        return arrayList;
+        return new ArrayList<>(arrayList);
     }
 
     /// Add user to list
