@@ -1,9 +1,9 @@
 package com.alfindustries.achatclient.ui;
 
 import com.alfindustries.achatclient.Main;
-import com.alfindustries.achatclient.util.User;
 import com.alfindustries.achatclient.util.MessageList;
 import com.alfindustries.achatclient.util.SimpleClient;
+import com.alfindustries.achatclient.util.User;
 import com.alfindustries.achatclient.util.UserList;
 import com.google.gson.JsonObject;
 import dev.tamboui.css.engine.StyleEngine;
@@ -43,9 +43,9 @@ public class ChatTui extends ToolkitApp implements WebSocket.Listener {
     private String usernamePrefix = "Guest> ";
 
     /// Array for incoming messages from server
-    public static MessageList messageList = new MessageList();
+    private static final MessageList messageList = new MessageList();
     /// Array of connected users
-    public static UserList userList = new UserList();
+    private static final UserList userList = new UserList();
     /// WebSocket client
     private static SimpleClient socket;
 
@@ -213,7 +213,7 @@ public class ChatTui extends ToolkitApp implements WebSocket.Listener {
         } catch (URISyntaxException e) {
             throw new RuntimeException(e);
         }
-        socket = new SimpleClient(addr, messageList);
+        socket = new SimpleClient(addr, messageList, userList);
 
         // Allows UI to load while waiting to connect
         Thread connectThread = new Thread(() -> {

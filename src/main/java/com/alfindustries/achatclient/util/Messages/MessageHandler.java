@@ -3,6 +3,7 @@ package com.alfindustries.achatclient.util.Messages;
 import com.alfindustries.achatclient.ui.ChatTui;
 import com.alfindustries.achatclient.util.User;
 import com.alfindustries.achatclient.util.MessageList;
+import com.alfindustries.achatclient.util.UserList;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.reflect.TypeToken;
@@ -34,7 +35,7 @@ public class MessageHandler {
      * @param message {@link Message} object serialized from server
      * @param messageList {@link MessageList} from {@link ChatTui}
      */
-    public static void receiveMessage(String message, MessageList messageList) {
+    public static void receiveMessage(String message, MessageList messageList, UserList userList) {
         Message input = gson.fromJson(message, Message.class);
         String username = input.user().getAsString("username");
 
@@ -56,8 +57,8 @@ public class MessageHandler {
         // Goes through user list and updates all
         if (input.messageType().equals("connection")) {
             // Only add user if not already on list
-            if (ChatTui.userList.userMissing(username)) {
-                ChatTui.userList.addUser(username);
+            if (userList.userMissing(username)) {
+                userList.addUser(username);
             }
 
             messageList.addMessage("+" + username);
@@ -67,18 +68,18 @@ public class MessageHandler {
 
             JsonElement userObj = input.user().properties().getAsJsonObject("userList").get("arrayList");
 
-            ArrayList<String> userList = gson.fromJson(userObj, listType);
+            ArrayList<String> userJson = gson.fromJson(userObj, listType);
 
-            for (String user : userList) {
-                if (ChatTui.userList.userMissing(user)) {
-                    ChatTui.userList.addUser(user);
+            for (String user : userJson) {
+                if (userList.userMissing(user)) {
+                    userList.addUser(user);
                 }
             }
         }
 
         // Removes user after disconnection
         if (input.messageType().equals("disconnection")) {
-            ChatTui.userList.removeUser(username);
+            userList.removeUser(username);
             messageList.addMessage("-" + username);
         }
 

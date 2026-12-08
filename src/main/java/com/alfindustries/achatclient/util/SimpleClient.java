@@ -14,12 +14,14 @@ import java.util.logging.Logger;
  */
 public class SimpleClient extends WebSocketClient {
     private final MessageList messageList;
+    private final UserList userList;
     private static final Logger LOGGER = Logger.getLogger(SimpleClient.class.getName());
 
 
-    public SimpleClient(URI serverUri, MessageList messageList) {
+    public SimpleClient(URI serverUri, MessageList messageList, UserList userList) {
         super(serverUri);
         this.messageList = messageList;
+        this.userList = userList;
     }
 
     @Override
@@ -28,7 +30,7 @@ public class SimpleClient extends WebSocketClient {
 
     @Override
     public void onMessage(String message) {
-        MessageHandler.receiveMessage(message, messageList);
+        MessageHandler.receiveMessage(message, messageList, userList);
     }
 
     @Override

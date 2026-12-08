@@ -4,7 +4,7 @@ package com.alfindustries.achatclient.util;
 import java.util.ArrayList;
 
 /// List of connected users
-public class UserList implements Listable{
+public class UserList implements Listable {
 
     private final ArrayList<String> arrayList;
 
