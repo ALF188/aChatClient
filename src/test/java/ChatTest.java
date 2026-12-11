@@ -3,10 +3,12 @@ import dev.tamboui.toolkit.app.ToolkitTestRunner;
 import dev.tamboui.tui.event.KeyModifiers;
 import dev.tamboui.tui.pilot.Pilot;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@DisplayName("Chat UI Testing")
 public class ChatTest {
     private ChatTui app;
 
@@ -21,6 +23,7 @@ public class ChatTest {
     /**
      * Verifies the app exits cleanly on control + c
      */
+    @DisplayName("Test Ctrl + C")
     @Test
     void exitClean() {
         try (ToolkitTestRunner test = ToolkitTestRunner.runTest(app::render)) {

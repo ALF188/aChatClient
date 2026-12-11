@@ -7,6 +7,7 @@ import org.junit.jupiter.api.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@DisplayName("Username UI Testing")
 public class StartupTest {
     private StartupTui app;
 
@@ -21,6 +22,7 @@ public class StartupTest {
     /**
      *  Verifies that {@link StartupTui} focuses the input when the app starts, and that it accepts input
      */
+    @DisplayName("Test Normal Username")
     @Test
     void testNormalUsername() {
         try (ToolkitTestRunner test = ToolkitTestRunner.runTest(app::render)) {
@@ -43,6 +45,7 @@ public class StartupTest {
     /**
      * Verifies that the input rejects bad usernames
      */
+    @DisplayName("Test Bad Username")
     @Test
     void testBadUsername() {
         try (ToolkitTestRunner test = ToolkitTestRunner.runTest(app::render)) {
@@ -66,6 +69,7 @@ public class StartupTest {
      * Verifies the tui exits cleanly if exited before inputting a username
      */
     @Test
+    @DisplayName("Test Ctrl + C")
     void exitClean() {
         try (ToolkitTestRunner test = ToolkitTestRunner.runTest(app::render)) {
             Pilot pilot = test.pilot();

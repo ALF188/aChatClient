@@ -7,12 +7,14 @@ import com.alfindustries.achatclient.util.UserList;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@DisplayName("Message List Testing")
 public class BackendTest {
     private final Gson gson = new Gson();
 
@@ -48,6 +50,7 @@ public class BackendTest {
      * Verifies the serialization / deserialization of messages to and from server
      * @see MessageHandler#sendMessage(String, User, String)
      */
+    @DisplayName("Verify Serialization and Deserialization")
     @Test
     void prepMessage() {
         String output = MessageHandler.sendMessage("message", user, message);
@@ -63,6 +66,7 @@ public class BackendTest {
      * Verifies the proper behavior when message type "welcome" comes from server
      * @see MessageHandler#receiveMessage(String, MessageList, UserList)
      */
+    @DisplayName("Welcome Message")
     @Test
     void welcomeMessage() {
         Message welcome = new Message("welcome", user, message);
@@ -75,6 +79,7 @@ public class BackendTest {
      * Verifies the proper behavior when message type "message" comes from server
      * @see MessageHandler#receiveMessage(String, MessageList, UserList)
      */
+    @DisplayName("Text Message")
     @Test
     void incomingMessage() {
         MessageHandler.receiveMessage(gson.toJson(messageObj), messageList, userList);
@@ -87,6 +92,7 @@ public class BackendTest {
      * Verifies the proper behavior when message type "connection" comes from server
      * @see MessageHandler#receiveMessage(String, MessageList, UserList)
      */
+    @DisplayName("Connection Message")
     @Test
     void connectionMessage() {
         user.addProperty("userList", gson.toJsonTree(userList));
@@ -109,6 +115,7 @@ public class BackendTest {
      * Verifies the proper behavior when message type "disconnection" comes from server
      * @see MessageHandler#receiveMessage(String, MessageList, UserList)
      */
+    @DisplayName("Disconnection Message")
     @Test
     void disconnectionMessage() {
         connectionMessage();
@@ -134,6 +141,7 @@ public class BackendTest {
      * Verifies the proper behavior when message type "messageList" comes from server
      * @see MessageHandler#receiveMessage(String, MessageList, UserList)
      */
+    @DisplayName("Receive Message List")
     @Test
     void messageListRequest() {
         Deque<String> expectedMessageList = new ArrayDeque<>(List.of("test1", "test2", "test3"));
