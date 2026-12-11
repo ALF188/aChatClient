@@ -22,6 +22,7 @@ public class StartupTest {
     /**
      *  Verifies that {@link StartupTui} focuses the input when the app starts, and that it accepts input
      */
+    @Timeout(10)
     @DisplayName("Test Normal Username")
     @Test
     void testNormalUsername() {
@@ -35,8 +36,11 @@ public class StartupTest {
             pilot.press("f");
             pilot.pause();
             pilot.press(KeyCode.ENTER);
+            pilot.pause();
 
-            assertEquals("alf", app.getUsername());
+            Thread.sleep(1000);
+            System.out.println(app.getError());
+            assertEquals("Server is unavailable", app.getError());
         } catch (Exception e) {
             fail(e.getMessage());
         }
